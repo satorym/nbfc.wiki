@@ -1,9 +1,33 @@
 ## Linux
 
-1. After you have built NBFC (see [[How to build NBFC|How-to-build-NBFC#build-on-linux]]), copy the files from `nbfc/Linux/bin/Release/` to `/opt/nbfc/`
-1. To install the NBFC service, copy `nbfc/Linux/nbfc.service` and `nbfc/Linux/nbfc-sleep.service` into `/etc/systemd/system/`
-1. To enable and start the service, open a terminal and type `systemctl enable nbfc --now`
-1. _(optional)_ Copy `nbfc/Linux/nbfc` into `/opt/nbfc/bin/` and  Add `/opt/nbfc/bin` to PATH, so you can call `nbfc` from anywhere. (Please use quotes if your command has more than one word arguments. ex: `nbfc 'set -a'` )
+1. Download source code
+```bash
+sudo apt install git
+git clone --depth 1 https://github.com/hirschmann/nbfc.git ~/Downloads/nbfc
+```
+2. Install mono (used to build the program)
+https://www.mono-project.com/download/stable/
+3. Run build script
+```bash
+cd ~/Downloads/nbfc
+./build.sh
+```
+Expected result: "Build succeeded", no errors, [some ](https://github.com/hirschmann/nbfc/issues/56#issuecomment-181818730) warnings occured due to missing stuff that are needed for build on Windows.
+
+4. Copy built files to `opt`
+```bash
+sudo mkdir /opt/nbfc/
+sudo cp -r ~/Downloads/nbfc/Linux/bin/Release /opt/nbfc/
+```
+5. Copy NBFC services to `/etc/systemd/system/`
+```bash
+sudo cp ~/Downloads/nbfc/Linux/{nbfc.service,nbfc-sleep.service} /etc/systemd/system/
+```
+6. Enable a service to be started on bootup and start immediately
+```bash
+sudo systemctl enable nbfc --now
+```
+7. _(optional)_ Add `nbfc.exe` to PATH. Copy `nbfc/Linux/nbfc` into `/opt/nbfc/bin/` and  Add `/opt/nbfc/bin` to PATH, so you can call `nbfc` from anywhere. (Please use quotes if your command has more than one word arguments. ex: `nbfc 'set -a'` )
 1. Select a config: `nbfc config --apply "name of a config file without extension"`. Config files location: `/opt/nbfc/Configs`
 
 ```bash
