@@ -45,3 +45,16 @@ mono nbfc.exe status --all
 ### Notes
 * The NBFC service will start automatically. You can use the [[NBFC CLI (nbfc.exe)|Command line interface]] to control it.  
 * If you want to completely disable the service, this article will be a good read: [systemd: Using units](https://wiki.archlinux.org/index.php/systemd#Using_units).
+
+### For Secure Boot users
+NBFC normally uses `/dev/port`, which is not available with Secure Boot enabled. The current solutions to workaround this are:
+- Disabling Secure Boot.  
+You can do this at boot, by switching a parameter in the BIOS, depending on your computer.  
+
+- Enabling `ec_sys`.
+You can enable a kernel module which NBFC can use, by running these commands:
+```sh
+sudo sh -c "echo ec_sys >> /etc/modules-load.d/ec_sys.conf"
+sudo sh -c "echo 'options ec_sys write_support=1' >> /etc/modprobe.d/ec_sys-write-support.conf"
+sudo systemctl restart systemd-modules-load.service
+```
