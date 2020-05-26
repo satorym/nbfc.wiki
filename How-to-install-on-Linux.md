@@ -1,5 +1,3 @@
-## Linux 
-
 1. Download source code
 ```bash
 sudo apt install git
