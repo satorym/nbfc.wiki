@@ -13,7 +13,7 @@ cd ~/Downloads/nbfc
 ```
 Expected result: "Build succeeded", no errors, [some ](https://github.com/hirschmann/nbfc/issues/56#issuecomment-181818730) warnings occured due to missing stuff that are needed for build on Windows.
 
-4. Copy built files to `opt`
+4. Copy built files to `/opt/nbfc`
 ```bash
 sudo mkdir /opt/nbfc/
 sudo cp -r ~/Downloads/nbfc/Linux/bin/Release /opt/nbfc/
