@@ -43,7 +43,7 @@ mono nbfc.exe status --all
 ```
 
 ### Notes
-* The NBFC service will start automatically. You can use the [[NBFC CLI (nbfc.exe)|Command line interface]] to control it.  
+* The NBFC service will start automatically. You can use the [NBFC CLI (nbfc.exe)](https://github.com/hirschmann/nbfc/wiki/Command-line-interface) to control it.  
 * If you want to completely disable the service, this article will be a good read: [systemd: Using units](https://wiki.archlinux.org/index.php/systemd#Using_units).
 
 ### For Secure Boot users
