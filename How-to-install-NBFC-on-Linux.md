@@ -3,8 +3,8 @@
 sudo apt install git
 git clone --depth 1 https://github.com/hirschmann/nbfc.git ~/Downloads/nbfc
 ```
-2. [Install](https://www.mono-project.com/download/stable/) mono (used to build the program).
-Choose `mono-complete` package. For Arch-based distros: `sudo pacman -S mono`
+2. [Install](https://www.mono-project.com/download/stable/) `mono-complete` package.
+For Arch-based distros(for example Manjaro): `sudo pacman -S mono`
 
 3. Run build script
 ```bash
@@ -31,15 +31,15 @@ sudo systemctl enable nbfc --now
 8. Apply a config. Config files location: `/opt/nbfc/Configs`
 ```bash
 cd /opt/nbfc
-mono nbfc.exe config --recommend # List configs which may work for your device
-mono nbfc.exe config --list # List all available configs
+mono nbfc.exe config --recommend # (Optional) List configs which may work for your device
+mono nbfc.exe config --list      # (Optional) List all available configs
 mono nbfc.exe config --apply 'name of a config file without extension'
 ```
 
 9. Start NBFC and check status
 ```bash
 mono nbfc.exe start
-mono nbfc.exe status --all
+mono nbfc.exe status --all # Optional
 ```
 
 ### Notes
