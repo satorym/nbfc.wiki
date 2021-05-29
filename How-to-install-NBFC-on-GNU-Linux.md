@@ -27,9 +27,8 @@ Expected result: "Build succeeded", no errors, [some ](https://github.com/hirsch
 
 Install docker: https://docs.docker.com/engine/install/ 
 ```bash
-docker run -it -v $(pwd)/nbfc:/nbfc mono:latest bash
-cd /nbfc/
-./build.sh
+docker run -it -v ~/Downloads/nbfc:/nbfc mono:latest bash
+/nbfc/build.sh
 exit
 ```
 
