@@ -41,7 +41,7 @@ sudo cp -r ~/Downloads/nbfc/Linux/bin/Release /opt/nbfc/
 ```bash
 sudo cp ~/Downloads/nbfc/Linux/{nbfc.service,nbfc-sleep.service} /etc/systemd/system/
 ```
-**6. Enable a service to be started on bootup and start immediately**
+**6. Enable a service to be started on bootup and also start immediately**
 ```bash
 sudo systemctl enable nbfc --now
 ```
