@@ -11,12 +11,24 @@ _**[--depth 1](https://www.git-scm.com/docs/git-clone)** - a shallow clone with 
 
 For Arch-based distros(for example Manjaro): `sudo pacman -S mono`
 
-3. Run build script
+3. Build code
+
+Expected result: "Build succeeded", no errors, [some ](https://github.com/hirschmann/nbfc/issues/56#issuecomment-181818730) warnings occured due to missing stuff that are needed for build on Windows.
+
+3.1
 ```bash
 cd ~/Downloads/nbfc
 ./build.sh
 ```
-Expected result: "Build succeeded", no errors, [some ](https://github.com/hirschmann/nbfc/issues/56#issuecomment-181818730) warnings occured due to missing stuff that are needed for build on Windows.
+3.2 With docker
+
+Install docker: https://docs.docker.com/engine/install/ 
+```bash
+docker run -it -v $(pwd)/nbfc:/nbfc mono:latest bash
+cd /nbfc/
+./build.sh
+exit
+```
 
 4. Copy built files to `/opt/nbfc/`
 ```bash
