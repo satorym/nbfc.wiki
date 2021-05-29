@@ -1,26 +1,26 @@
-1. Download source code
+**1. Download source code**
 ```bash
 sudo apt install git
 git clone --depth 1 https://github.com/hirschmann/nbfc.git ~/Downloads/nbfc
 ```
 _**[--depth 1](https://www.git-scm.com/docs/git-clone)** - a shallow clone with a history truncated to the specified number of commits_
 
-2. Install mono
+**2. Install mono**
 
 [Install](https://www.mono-project.com/download/stable/) `mono-complete` package.
 
 For Arch-based distros(for example Manjaro): `sudo pacman -S mono`
 
-3. Build code
+**3. Build code**
 
 Expected result: "Build succeeded", no errors, [some ](https://github.com/hirschmann/nbfc/issues/56#issuecomment-181818730) warnings occured due to missing stuff that are needed for build on Windows.
 
-3.1
+**3.1**
 ```bash
 cd ~/Downloads/nbfc
 ./build.sh
 ```
-3.2 With docker
+**3.2 With docker**
 
 Install docker: https://docs.docker.com/engine/install/ 
 ```bash
@@ -30,22 +30,21 @@ cd /nbfc/
 exit
 ```
 
-4. Copy built files to `/opt/nbfc/`
+**4. Copy built files to `/opt/nbfc/`**
 ```bash
 sudo mkdir /opt/nbfc/
 sudo cp -r ~/Downloads/nbfc/Linux/bin/Release /opt/nbfc/
 ```
-5. Copy NBFC services to `/etc/systemd/system/`
+**5. Copy NBFC services to `/etc/systemd/system/`**
 ```bash
 sudo cp ~/Downloads/nbfc/Linux/{nbfc.service,nbfc-sleep.service} /etc/systemd/system/
 ```
-6. Enable a service to be started on bootup and start immediately
+**6. Enable a service to be started on bootup and start immediately**
 ```bash
 sudo systemctl enable nbfc --now
 ```
-7. _(Optional)_ Add `/opt/nbfc` to PATH, so you can call `nbfc.exe` from anywhere. [Tutorial](https://linuxize.com/post/how-to-add-directory-to-path-in-linux/)
 
-8. Apply a config. Config files location: `/opt/nbfc/Configs`
+**7. Apply a config. Config files location: `/opt/nbfc/Configs`**
 ```bash
 cd /opt/nbfc
 mono nbfc.exe config --recommend # (Optional) List configs which may work for your device
@@ -53,7 +52,7 @@ mono nbfc.exe config --list      # (Optional) List all available configs
 mono nbfc.exe config --apply 'name of a config file without extension'
 ```
 
-9. Start NBFC and check status
+**8. Start NBFC and check status**
 ```bash
 mono nbfc.exe start
 mono nbfc.exe status --all # Optional
