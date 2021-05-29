@@ -9,13 +9,19 @@ _**[--depth 1](https://www.git-scm.com/docs/git-clone)** - a shallow clone with 
 
 Install `mono-complete` package: https://www.mono-project.com/download/stable/
 
-For Arch-based distros(for example Manjaro): `sudo pacman -S mono`
+For Arch-based distros(for example Manjaro):
+```bash
+sudo pacman -S mono
+```
 
 **3. Build code**
 
 Expected result: "Build succeeded", no errors, [some ](https://github.com/hirschmann/nbfc/issues/56#issuecomment-181818730) warnings occured due to missing stuff that are needed for build on Windows.
 
-**3.1** `~/Downloads/nbfc/build.sh`
+**3.1** 
+```bash
+~/Downloads/nbfc/build.sh
+```
 
 **3.2 With docker**
 
@@ -53,7 +59,9 @@ mono nbfc.exe config --apply 'name of a config file without extension'
 
 **8. (Optional) Check status**
 
-`mono nbfc.exe status`
+```bash
+mono nbfc.exe status
+```
 
 ### Notes
 * The NBFC service will start automatically. You can use the [NBFC CLI (nbfc.exe)](https://github.com/hirschmann/nbfc/wiki/Command-line-interface) to control it.  
