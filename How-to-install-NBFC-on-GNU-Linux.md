@@ -7,7 +7,7 @@ _**[--depth 1](https://www.git-scm.com/docs/git-clone)** - a shallow clone with 
 
 **2. Install mono**
 
-[Install](https://www.mono-project.com/download/stable/) `mono-complete` package.
+Install `mono-complete` package: https://www.mono-project.com/download/stable/
 
 For Arch-based distros(for example Manjaro): `sudo pacman -S mono`
 
