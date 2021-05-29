@@ -59,7 +59,18 @@ mono nbfc.exe config --apply 'name of a config file without extension'
 **8. (Optional) Check status**
 
 ```bash
-mono nbfc.exe status
+mono /opt/nbfc/nbfc.exe status
+```
+
+**9. (Optional) Make alias**
+
+```bash
+printf "alias nbfc=\'mono /opt/nbfc/nbfc.exe\'\n" | tee -a ~/.bashrc
+source ~/.bashrc
+```
+Now you can check status in this way
+```bash
+nbfc status
 ```
 
 ### Notes
