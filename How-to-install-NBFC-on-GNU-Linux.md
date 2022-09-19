@@ -1,6 +1,13 @@
 **1. Download source code**
+
+Debian-based (Ubuntu):
 ```bash
 sudo apt install git
+git clone --depth 1 https://github.com/hirschmann/nbfc.git ~/Downloads/nbfc
+```
+Fedora:
+```bash
+sudo dnf install git
 git clone --depth 1 https://github.com/hirschmann/nbfc.git ~/Downloads/nbfc
 ```
 _**[--depth 1](https://www.git-scm.com/docs/git-clone)** - a shallow clone with a history truncated to the specified number of commits_
